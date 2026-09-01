@@ -19,6 +19,7 @@ if (!isset($_SESSION['id_usuario'])) {
 <div class="container mt-5">
     <h2>Bienvenida, <?= htmlspecialchars($_SESSION['nombre']) ?> 👋</h2>
     <p class="text-muted">Esta es una página de prueba. Aquí después va a ir el listado de productos.</p>
+    <a href="productos.php" class="btn btn-primary">Ver productos</a>
     <a href="logout.php" class="btn btn-outline-danger">Cerrar sesión</a>
 </div>
 
