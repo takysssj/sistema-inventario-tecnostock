@@ -6,14 +6,37 @@ if (!isset($_SESSION['id_usuario'])) {
 }
 require 'config/conexion.php';
 
-// Traemos productos activos junto con el nombre de su categoría
+// Leemos el término de búsqueda y la categoría (si vienen por GET)
+$busqueda     = isset($_GET['busqueda']) ? trim($_GET['busqueda']) : '';
+$id_categoria = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
+
+// Armamos la consulta de forma dinámica pero siempre con parámetros preparados
 $sql = "SELECT p.*, c.nombre AS nombre_categoria
         FROM producto p
         JOIN categoria c ON p.id_categoria = c.id_categoria
-        WHERE p.estado = 1
-        ORDER BY p.nombre ASC";
-$stmt = $conexion->query($sql);
+        WHERE p.estado = 1";
+
+$params = [];
+
+if ($busqueda !== '') {
+    $sql .= " AND (p.nombre LIKE :busqueda OR p.codigo LIKE :busqueda2)";
+    $params['busqueda']  = '%' . $busqueda . '%';
+    $params['busqueda2'] = '%' . $busqueda . '%';
+}
+
+if ($id_categoria !== '' && is_numeric($id_categoria)) {
+    $sql .= " AND p.id_categoria = :id_categoria";
+    $params['id_categoria'] = $id_categoria;
+}
+
+$sql .= " ORDER BY p.nombre ASC";
+
+$stmt = $conexion->prepare($sql);
+$stmt->execute($params);
 $productos = $stmt->fetchAll();
+
+// Categorías para el filtro desplegable
+$categorias = $conexion->query("SELECT * FROM categoria WHERE estado = 1 ORDER BY nombre")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -37,6 +60,32 @@ $productos = $stmt->fetchAll();
     <?php if (isset($_GET['msg'])): ?>
         <div class="alert alert-success"><?= htmlspecialchars($_GET['msg']) ?></div>
     <?php endif; ?>
+
+    <!-- Formulario de búsqueda -->
+    <form method="GET" action="productos.php" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" name="busqueda" class="form-control"
+                   placeholder="Buscar por nombre o código..."
+                   value="<?= htmlspecialchars($busqueda) ?>">
+        </div>
+        <div class="col-md-4">
+            <select name="id_categoria" class="form-select">
+                <option value="">Todas las categorías</option>
+                <?php foreach ($categorias as $c): ?>
+                    <option value="<?= $c['id_categoria'] ?>"
+                        <?= $id_categoria == $c['id_categoria'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($c['nombre']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-secondary w-100">Buscar</button>
+            <?php if ($busqueda !== '' || $id_categoria !== ''): ?>
+                <a href="productos.php" class="btn btn-link">Limpiar filtro</a>
+            <?php endif; ?>
+        </div>
+    </form>
 
     <table class="table table-bordered table-hover bg-white">
         <thead class="table-dark">
@@ -72,7 +121,7 @@ $productos = $stmt->fetchAll();
             <?php endforeach; ?>
 
             <?php if (count($productos) === 0): ?>
-                <tr><td colspan="6" class="text-center text-muted">No hay productos registrados.</td></tr>
+                <tr><td colspan="6" class="text-center text-muted">No se encontraron productos.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>
