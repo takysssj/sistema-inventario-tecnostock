@@ -53,6 +53,7 @@ $categorias = $conexion->query("SELECT * FROM categoria WHERE estado = 1 ORDER B
         <h2>Productos</h2>
         <div>
             <a href="registrar_producto.php" class="btn btn-primary">+ Nuevo producto</a>
+            <a href="registrar_movimiento.php" class="btn btn-success">Registrar movimiento</a>
             <a href="logout.php" class="btn btn-outline-secondary">Cerrar sesión</a>
         </div>
     </div>
