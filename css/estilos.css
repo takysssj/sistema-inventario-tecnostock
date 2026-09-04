@@ -1,0 +1,109 @@
+/* =========================================================
+   TecnoStock - Estilos personalizados
+   Paleta: azul noche + verde menta (tecnología / inventario)
+   ========================================================= */
+
+:root {
+    --tecno-dark:    #0F1B2D;   /* azul noche, casi negro */
+    --tecno-primary: #1D3557;   /* azul acero, para navbar y botones principales */
+    --tecno-accent:  #2EC4B6;   /* verde menta, para acentos y estados positivos */
+    --tecno-warn:    #E63946;   /* rojo coral, para alertas de stock bajo */
+    --tecno-bg:      #F4F7F6;   /* fondo general, gris muy suave */
+    --tecno-text:    #1B1F23;
+}
+
+body {
+    background-color: var(--tecno-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--tecno-text);
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar {
+    background-color: var(--tecno-dark) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #FFFFFF !important;
+}
+.navbar .nav-link {
+    color: #C9D6E3 !important;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+.navbar .nav-link:hover {
+    color: var(--tecno-accent) !important;
+}
+
+/* ---------- Tarjetas (login, formularios) ---------- */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(15, 27, 45, 0.08);
+}
+.card-title {
+    color: var(--tecno-primary);
+    font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+.btn-primary {
+    background-color: var(--tecno-primary);
+    border-color: var(--tecno-primary);
+}
+.btn-primary:hover {
+    background-color: #16283F;
+    border-color: #16283F;
+}
+.btn-success {
+    background-color: var(--tecno-accent);
+    border-color: var(--tecno-accent);
+    color: #0F1B2D;
+    font-weight: 600;
+}
+.btn-success:hover {
+    background-color: #26AFA2;
+    border-color: #26AFA2;
+    color: #0F1B2D;
+}
+
+/* ---------- Tabla de productos ---------- */
+.table thead {
+    background-color: var(--tecno-primary);
+}
+.table thead th {
+    color: #FFFFFF;
+    font-weight: 600;
+    border: none;
+}
+.table-hover tbody tr:hover {
+    background-color: #EAF6F5;
+}
+
+/* Fila de stock bajo: reemplaza el table-danger por algo más propio de la marca */
+.table-danger, .table-danger:hover {
+    background-color: #FDEDEC !important;
+}
+.badge.bg-danger {
+    background-color: var(--tecno-warn) !important;
+}
+
+/* ---------- Título de página ---------- */
+h2 {
+    color: var(--tecno-primary);
+    font-weight: 700;
+}
+
+/* ---------- Mensajes de alerta ---------- */
+.alert-success {
+    background-color: #E3F7F4;
+    border-color: var(--tecno-accent);
+    color: #0E6B60;
+}
+.alert-danger {
+    background-color: #FDEDEC;
+    border-color: var(--tecno-warn);
+    color: #9C1E28;
+}

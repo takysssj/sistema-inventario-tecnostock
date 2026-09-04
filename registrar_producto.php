@@ -15,6 +15,7 @@ $categorias = $conexion->query("SELECT * FROM categoria WHERE estado = 1 ORDER B
     <meta charset="UTF-8">
     <title>Nuevo producto - TecnoStock</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
