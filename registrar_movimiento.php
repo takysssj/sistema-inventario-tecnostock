@@ -18,6 +18,7 @@ $productos = $conexion->query("SELECT * FROM producto WHERE estado = 1 ORDER BY 
     <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+<?php include 'navbar.php'; ?>
 
 <div class="container mt-4">
     <div class="row justify-content-center">

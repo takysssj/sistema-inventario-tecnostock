@@ -18,6 +18,7 @@ $categorias = $conexion->query("SELECT * FROM categoria WHERE estado = 1 ORDER B
     <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+    <?php include 'navbar.php'; ?>
 
 <div class="container mt-4">
     <div class="row justify-content-center">

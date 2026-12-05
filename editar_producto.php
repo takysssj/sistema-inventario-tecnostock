@@ -36,7 +36,7 @@ $categorias = $conexion->query("SELECT * FROM categoria WHERE estado = 1 ORDER B
    
 </head>
 <body class="bg-light">
-
+<?php include 'navbar.php'; ?>
 <div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-md-6">
