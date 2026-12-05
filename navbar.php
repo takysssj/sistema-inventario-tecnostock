@@ -3,6 +3,7 @@
     <div class="container">
         <a class="navbar-brand" href="panel.php">📦 TecnoStock</a>
         <div class="navbar-nav me-auto">
+            <a class="nav-link" href="dashboard.php">Dashboard</a>
             <a class="nav-link" href="productos.php">Productos</a>
             <a class="nav-link" href="registrar_movimiento.php">Registrar movimiento</a>
         </div>
